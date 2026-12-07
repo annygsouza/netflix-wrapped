@@ -1,33 +1,32 @@
-# 🎬 Netflix Wrapped
+# Netflix Wrapped
 
-O **Netflix Wrapped** é um projeto acadêmico de Engenharia de Dados que transforma o histórico de visualizações da Netflix em uma retrospectiva personalizada! ✨
+Aplicação web que transforma o histórico de visualização da Netflix em uma retrospectiva personalizada.
 
+## Objetivo
 
+Desenvolver uma aplicação capaz de importar um arquivo CSV com o histórico de episódios assistidos e apresentar estatísticas sobre os hábitos de visualização do usuário.
 
-## 💡 Funcionalidades previstas
+## Funcionalidades
 
-- 📂 Importação do histórico de visualizações por arquivo CSV.
-- 📊 Ranking das séries mais assistidas.
-- 📅 Visualizações organizadas por mês.
-- 🏆 Identificação da série mais assistida em cada mês.
-- 💗 Descoberta do dia da semana favorito para assistir.
-- 📄 Geração de uma retrospectiva em PDF.
+- Importação de histórico em CSV.
+- Validação dos registros importados.
+- Histórico de importações.
+- Ranking de séries mais assistidas.
+- Estatísticas de atividade mensal.
+- Destaque das séries mais assistidas em cada mês.
+- Identificação do dia da semana com maior atividade.
+- Visualização de retrospectivas de importações anteriores.
+- Interface responsiva para diferentes tamanhos de tela.
 
+## 🛠️ Tecnologias utilizadas
 
-
-## 🛠️ Tecnologias planejadas
-
-| Área                 | Tecnologias                   |
-| -------------------- | ----------------------------- |
-| Frontend             | React, TypeScript, HTML e CSS |
-| Backend              | Node.js, Express e TypeScript |
-| Banco de dados       | PostgreSQL e Supabase         |
-| Processamento de CSV | Papa Parse                    |
-| Validação de dados   | Zod                           |
-| Gráficos             | Chart.js                      |
-| Geração de PDF       | jsPDF                         |
-
-
+| Área | Tecnologias |
+|---|---|
+| Frontend | React, TypeScript, Vite, HTML e CSS |
+| Backend | Node.js, Express e TypeScript |
+| Banco de dados | PostgreSQL e Supabase |
+| Gráficos | Chart.js e react-chartjs-2 |
+| Comunicação | API REST e Fetch API |
 
 ## 🗄️ Engenharia de Dados
 
@@ -58,9 +57,51 @@ Para iniciar a API localmente:
 
 O contrato de endpoints e respostas está em [docs/api-contract.md](docs/api-contract.md). A API aceita origem frontend `http://localhost:5173` por padrão; configure `CORS_ORIGIN` para mudar a origem permitida.
 
-Testes, verificação de tipos e build ficam disponíveis por `npm test`, `npm run typecheck` e `npm run build`, dentro de `backend/`. Frontend e geração de PDF ainda estão pendentes.
+Testes, verificação de tipos e build ficam disponíveis por `npm test`, `npm run typecheck` e `npm run build`, dentro de `backend/`.
+
+---
+
+## Frontend
+
+O frontend foi desenvolvido com React, TypeScript e Vite. Ele permite selecionar e importar arquivos CSV, consultar o histórico de importações e visualizar retrospectivas com estatísticas e gráficos.
+
+A interface possui ajustes responsivos para diferentes tamanhos de tela.
+
+### Visualização da retrospectiva
+
+O dashboard apresenta informações sobre os hábitos de visualização do usuário, incluindo:
+
+- Total de episódios assistidos.
+- Quantidade de séries diferentes.
+- Ranking de séries mais assistidas.
+- Atividade de visualização por mês.
+- Série destaque de cada mês.
+- Dia da semana com maior atividade.
+
+O usuário também pode selecionar uma importação anterior no histórico para visualizar sua retrospectiva correspondente.
+
+## Status do projeto
+
+O projeto conta com frontend, backend e banco de dados integrados. A importação de CSV e a consulta das estatísticas foram testadas durante o desenvolvimento.
+
+### Como executar o frontend
+
+1. Entre na pasta `frontend/`.
+2. Instale as dependências:
+   ```bash
+   npm install
+   ```
+3. Configure o arquivo `.env` com a URL da API:
+   ```env
+   VITE_API_URL=http://localhost:3001
+   ```
+4. Inicie o frontend:
+   ```bash
+   npm run dev
+   ```
+
+O frontend estará disponível em `http://localhost:5173`.
 
 ---
 
 *Transformando seu histórico de streaming em boas lembranças! 🍿*
-
